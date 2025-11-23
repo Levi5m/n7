@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+    <title>Vanta Menu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Readex+Pro:wght@160..700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend:wght@100..900&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+        html { color-scheme: normal !important; }
+        body {
+          background: none !important;
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          height: 100vh;
+          user-select: none;
+          overflow: hidden !important;
+        }
+        p { margin: 0; }
+        #root { height: 100%; }
+        code { font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace; }
+        ::-webkit-scrollbar { background-color: transparent; padding: 0; margin: 0; width: 0; height: 0; }
+
+        .development-bg {
+            background-image: url('https://files.catbox.moe/p4k1jh.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .NotificationsWrapper {
+            position: absolute;
+            display: flex;
+            bottom: 1vw;
+            right: 1vw;
+            width: auto;
+            transform: none;
+            flex-direction: column-reverse;
+            gap: .2604vw;
+            z-index: 9999;
+            pointer-events: none;
+            align-items: flex-end;
+            max-width: 20vw;
+        }
+
+        .Notification {
+            position: relative;
+            display: flex;
+            min-width: 13.0208vw;
+            max-width: 20vw;
+            width: fit-content;
+            height: auto;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            box-sizing: border-box;
+            background: rgba(10, 10, 10, 0.95);
+            border-radius: .2604vw;
+            opacity: 0;
+            transform: translateY(1.5vw);
+            transition: opacity 0.5s ease, transform 0.65s ease;
+            gap: .3125vw;
+            overflow: hidden;
+            border: 0.0521vw solid rgba(255, 255, 255, 0.1);
+        }
+
+        .Notification.enter { opacity: 1; transform: translateY(0); }
+        .Notification.exit { opacity: 0; transform: translateY(1.5vw); }
+
+        .Notification .Header {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.5625vw;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: black;
+            border-bottom: .0521vw solid white;
+        }
+
+        .Notification i {
+            position: relative;
+            display: flex;
+            left: .4167vw;
+            font-style: normal;
+            font-weight: 700;
+            font-size: .5469vw;
+            line-height: .7292vw;
+            align-items: center;
+            color: rgb(var(--menu-color));
+            text-shadow: 0vw 0vw .3125vw rgba(var(--menu-color), 0.25);
+        }
+        
+        .Notification .Title {
+            position: relative;
+            display: flex;
+            left: .7292vw;
+            height: .7292vw;
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 700;
+            font-size: .5469vw;
+            line-height: .7292vw;
+            align-items: center;
+            color: rgb(var(--menu-color));
+            text-shadow: 0vw 0vw .3125vw rgba(var(--menu-color), 0.25);
+            margin-top: .0521vw;
+        }
+
+        .Notification .Body {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: auto;
+            padding-left: .5208vw;
+            padding-right: .5208vw;
+            padding-top: .2604vw;
+            padding-bottom: .5208vw;
+        }
+        
+        .Notification .NDesc {
+            position: relative;
+            display: inline-block;
+            width: fit-content;
+            max-width: 18vw;
+            font-family: 'Inter';
+            font-weight: 400;
+            font-size: .5469vw;
+            line-height: .625vw;
+            color: white;
+            text-align: left;
+            white-space: normal;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .Notification.success .Header { border-bottom-color: #00FF00; }
+        .Notification.success i, .Notification.success .Title {
+            color: #00FF00;
+            text-shadow: 0vw 0vw .3125vw rgba(0, 255, 0, 0.25);
+            --menu-color: 0, 255, 0;
+        }
+
+        .Notification.error .Header { border-bottom-color: #FF121D; }
+        .Notification.error i, .Notification.error .Title {
+            color: #FF121D;
+            text-shadow: 0vw 0vw .3125vw rgba(255, 18, 29, 0.25);
+            --menu-color: 255, 18, 29;
+        }
+
+        .Notification.info .Header { border-bottom-color: #007BFF; }
+        .Notification.info i, .Notification.info .Title {
+            color: #007BFF;
+            text-shadow: 0vw 0vw .3125vw rgba(0, 123, 255, 0.25);
+            --menu-color: 0, 123, 255;
+        }
+
+        @keyframes progress { from { width: 100%; } to { width: 0%; } }
+
+        .Overlay {
+            position: absolute;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.60);
+            z-index: 9998;
+        }
+
+        .InputWrapper {
+            position: absolute;
+            display: flex;
+            left: 50%;
+            bottom: 8vw;
+            width: 20.8333vw;
+            height: auto;
+            transform: translateX(-50%);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: rgb(10, 10, 10);
+            border: .0521vw solid rgb(10, 10, 10);
+            font-family: "Inter";
+            border-radius: .2604vw;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .InputWrapper .Header {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.6667vw;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: row;
+            gap: .3125vw;
+            background-color: black;
+            border-bottom: .0521vw solid rgb(255, 255, 255);
+            font-size: .625vw;
+            font-weight: 450;
+            color: rgb(var(--menu-color));
+        }
+
+        .InputWrapper .Header i { margin-left: 0.5vw; }
+
+        .InputWrapper .Body {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.8229vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            gap: .2604vw;
+            font-size: .625vw;
+            font-weight: 400;
+            color: white;
+        }
+
+        .InputWrapper .Body span {
+            position: absolute;
+            display: flex;
+            left: 0.7vw;
+        }
+
+        .InputWrapper .Body span::after {
+            content: "";
+            display: inline-block;
+            width: .0521vw;
+            height: .625vw;
+            background-color: white;
+            margin-left: 0.1vw;
+            animation: blink 1s steps(2, start) infinite;
+            align-self: center;
+        }
+
+        @keyframes blink { to { visibility: hidden; } }
+
+        .KBLWrapper {
+            position: absolute;
+            display: flex;
+            right: 1.0417vw;
+            top: 1.0417vw;
+            width: auto;
+            min-width: 7.8125vw;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+            box-sizing: border-box;
+            background: rgba(11, 11, 11, 0.95);
+            border-radius: .2604vw;
+            font-family: "Inter";
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 9997;
+        }
+
+        .KBLWrapper .Header {
+            display: flex;
+            width: 100%;
+            height: 1.3021vw;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: #0B0B0B;
+            border-bottom: .0521vw solid white;
+            padding: 0 .4167vw;
+        }
+
+        .KBLWrapper .Title {
+            font-weight: 700;
+            font-size: .5208vw;
+            line-height: .5208vw;
+            color: white;
+        }
+
+        .KBLWrapper .Keybinds {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .KBLWrapper .Keybinds .Keybind {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.3021vw;
+            padding: 0 .4167vw;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .KBLWrapper .Keybinds .Keybind.Activated {
+            background-color: rgba(var(--menu-color), 0.30);
+        }
+
+        .KBLWrapper .Keybinds .Keybind.Activated .BStatus {
+            color: rgb(var(--menu-color));
+        }
+
+        .KBLWrapper .Keybinds .Keybind .Label {
+            max-width: 80%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: 700;
+            font-size: .5208vw;
+            color: #FFFFFF;
+            margin-top: .0521vw;
+        }
+
+        .KBLWrapper .Keybinds .Keybind .Elements {
+            position: relative;
+            display: flex;
+            right: -0.4vw;
+            justify-content: flex-end;
+            align-items: center;
+            gap: .1042vw;
+        }
+
+        .KBLWrapper .Keybinds .Keybind .Elements span {
+            font-size: .5208vw;
+            font-weight: 700;
+        }
+
+        :root { --menu-color: 255, 255, 255; }
+
+        .VWrapper {
+            position: absolute;
+            display: flex;
+            left: 4vw;
+            top: 50%;
+            transform: translateY(-50%);
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: row;
+            gap: .4167vw;
+            font-family: "Readex Pro";
+            z-index: 9996;
+        }
+
+        .VWrapper .VLeftElements {
+            position: relative;
+            display: flex;
+            width: 18.2292vw;
+            height: auto;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .VWrapper .VLeftElements .VBanner {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 5.4688vw;
+            justify-content: center;
+            align-items: center;
+            border-left: .0521vw solid rgba(11, 11, 11, 0.95);
+            border-top: .0521vw solid rgba(11, 11, 11, 0.95);
+            border-right: .0521vw solid rgba(11, 11, 11, 0.95);
+            border-top-left-radius: .4167vw;
+            border-top-right-radius: .4167vw;
+            overflow: hidden;
+        }
+
+        .VWrapper .VLeftElements .VBanner img {
+            position: absolute;
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .VWrapper .VLeftElements .VTopTabs {
+            position: relative;
+            display: flex;
+            width: 100%;
+            background: #000;
+            border-left: .0521vw solid rgba(11, 11, 11, 0.95);
+            border-right: .0521vw solid rgba(11, 11, 11, 0.95);
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        .VWrapper .VLeftElements .VTopTabs .VTopTab.main-menu-tab {
+            text-align: left;
+            justify-content: flex-start;
+            padding: 0.3vw 0.8vw;
+            font-size: 0.45vw;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: linear-gradient(0deg, rgb(var(--menu-color)) 0%, transparent 100%);
+            color: white;
+            border: none;
+            white-space: nowrap;
+            width: auto;
+            flex: none;
+            min-height: 1vw;
+            display: flex;
+            align-items: center;
+        }
+
+        .VWrapper .VLeftElements .VTopTabs .VTopTab {
+            flex: 1;
+            text-align: center;
+            padding: .4167vw .625vw;
+            font-size: .5208vw;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: transparent;
+            color: white;
+            border: none;
+            white-space: nowrap;
+            min-height: 1.3021vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .VWrapper .VLeftElements .VTopTabs .VTopTab.active {
+            background: linear-gradient(0deg, rgb(var(--menu-color)) 0%, transparent 100%);
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: auto;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: #000000;
+            border-left: .0521vw solid rgba(11, 11, 11, 0.95);
+            border-right: .0521vw solid rgba(11, 11, 11, 0.95);
+            padding: 0;
+            gap: 0;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VScroll {
+            position: absolute;
+            left: -2.6vh;
+            width: 2.6vh;
+            pointer-events: none;
+            z-index: 100;
+            transition: opacity 0.2s ease-in-out;
+            overflow: visible;
+            top: 0;
+            height: 100%;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VScroll.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VScroll svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VScroll .VSProgress {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%);
+            width: 0.8vh;
+            background: rgb(var(--menu-color));
+            border-radius: 0.4vh;
+            transition: top 80ms linear, height 0.12s ease;
+            pointer-events: none;
+            box-shadow: 0 0 0.6vh rgba(var(--menu-color), 0.8);
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VHeader {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.5625vw;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 .7813vw;
+            background-color: rgba(11, 11, 11, 0.95);
+            border-radius: 0.2vw;
+            margin-bottom: 0.4vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VHeader .Path {
+            display: none;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VHeader .Name {
+            display: none;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: auto;
+            max-height: 15.625vw;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            background-color: rgba(11, 11, 11, 0.95);
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.5625vw;
+            min-height: 1.5625vw;
+            max-height: 1.5625vw;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab.Selected .Icon {
+            right: .625vw;
+            color: white;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VTLabel {
+            position: absolute;
+            display: flex;
+            left: .7813vw;
+            height: .6771vw;
+            font-style: normal;
+            font-weight: 700;
+            font-size: .5208vw;
+            line-height: .625vw;
+            align-items: center;
+            color: #FFFFFF;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Icon {
+            position: absolute;
+            display: flex;
+            right: .7813vw;
+            width: 1.0417vw;
+            height: 1.0417vw;
+            color: rgba(255, 255, 255, 0.60);
+            transition: color 0.25s ease-in-out, right 0.25s;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions {
+            position: absolute;
+            display: flex;
+            right: 0.65vw;
+            width: 7.8125vw;
+            justify-content: flex-end;
+            align-items: center;
+            flex-direction: row;
+            gap: .5208vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Scrollable {
+            position: relative;
+            display: flex;
+            right: 0.15vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            gap: .2604vw;
+            font-size: .5208vw;
+            font-weight: 500;
+            color: white;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Checkbox {
+            position: relative;
+            display: flex;
+            right: 0vw;
+            width: 1.5625vw;
+            height: .7813vw;
+            justify-content: center;
+            align-items: center;
+            background-color: #222224;
+            border-radius: 5vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Checkbox.Checked .Inside {
+            left: 0.95vw;
+            background-color: rgb(var(--menu-color));
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Checkbox .Inside {
+            position: absolute;
+            display: flex;
+            left: 0.15vw;
+            margin-bottom: 0.065vw;
+            width: .4167vw;
+            height: .4167vw;
+            background-color: white;
+            border-radius: .2604vw;
+            transition: 0.25s all;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Slider {
+            position: relative;
+            display: flex;
+            right: 0.15vw;
+            width: 2.3438vw;
+            height: .2083vw;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: #3a3a3a;
+            border-radius: .2604vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Slider .Progress {
+            position: absolute;
+            display: flex;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            background: rgb(225, 225, 225);
+            border-radius: .2604vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .VOptions .Slider .Progress .Thumb {
+            position: absolute;
+            display: flex;
+            right: 0vw;
+            width: .4167vw;
+            height: .4167vw;
+            background-color: rgb(225, 225, 225);
+            border-radius: .5208vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Checkbox {
+            position: absolute;
+            display: flex;
+            right: 0.65vw;
+            width: 1.5625vw;
+            height: .7813vw;
+            justify-content: center;
+            align-items: center;
+            background-color: #222224;
+            border-radius: 5vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Checkbox.Checked .Inside {
+            left: 0.95vw;
+            background-color: rgb(var(--menu-color));
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Checkbox .Inside {
+            position: absolute;
+            display: flex;
+            left: 0.15vw;
+            width: .4167vw;
+            height: .4167vw;
+            margin-top: .0417vw;
+            background-color: white;
+            border-radius: .2604vw;
+            transition: 0.25s all;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Slider {
+            position: absolute;
+            display: flex;
+            right: 0.65vw;
+            width: 2.3438vw;
+            height: .2083vw;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: #3a3a3a;
+            border-radius: .2604vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Slider .Progress {
+            position: absolute;
+            display: flex;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            background: rgb(225, 225, 225);
+            border-radius: .2604vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Slider .Progress .Thumb {
+            position: absolute;
+            display: flex;
+            right: 0vw;
+            width: .4167vw;
+            height: .4167vw;
+            background-color: rgb(225, 225, 225);
+            box-shadow: 0vw 0vw .1042vw .0521vw rgb(225, 225, 225);
+            border-radius: .5208vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Scrollable {
+            position: absolute;
+            display: flex;
+            right: 0.65vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+            gap: .2604vw;
+            font-size: .5208vw;
+            font-weight: 500;
+            color: white;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Divider {
+            position: absolute;
+            display: flex;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row;
+            gap: .2604vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Divider .Left, 
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Divider .Right {
+            position: relative;
+            display: flex;
+            width: 25%;
+            height: .026vw;
+            background-color: rgb(225, 225, 225);
+            border-radius: 5vw;
+            min-width: 0;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VTabs .VTab .Divider .Label {
+            position: relative;
+            display: flex;
+            font-size: .5208vw;
+            font-weight: 525;
+            color: rgb(225, 225, 225);
+            white-space: nowrap;
+            padding: 0 .5vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VFooter {
+            position: relative;
+            display: flex;
+            width: 100%;
+            height: 1.5625vw;
+            background-color: #000000;
+            border-top: .0521vw solid rgb(var(--menu-color));
+            border-bottom-left-radius: .4167vw;
+            border-bottom-right-radius: .4167vw;
+            justify-content: center;
+            align-items: center;
+            margin-top: 0.4vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VFooter .Icon {
+            position: absolute;
+            display: flex;
+            width: 1.0417vw;
+            height: 1.0417vw;
+        }
+
+        .VWrapper .VLeftElements .VLeftInnerElements .VFooter .Indicator {
+            position: absolute;
+            display: flex;
+            right: .7813vw;
+            height: .6771vw;
+            font-style: normal;
+            font-weight: 700;
+            font-size: .5208vw;
+            line-height: .625vw;
+            align-items: center;
+            color: #FFFFFF;
+        }
+
+        .VWrapper .VLeftElements .VDesc {
+            position: relative;
+            display: inline-flex;
+            width: auto;
+            min-width: 100%;
+            height: auto;
+            border-radius: .2604vw;
+            background-color: rgba(11, 11, 11, 0.95);
+            margin-top: .2604vw;
+            padding: .5vw .6vw;
+            box-sizing: border-box;
+            justify-content: center;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .VWrapper .VLeftElements .VDesc span {
+            display: inline-block;
+            white-space: normal;
+            word-break: break-word;
+            font-weight: 700;
+            font-size: .5208vw;
+            line-height: .625vw;
+            color: #FFFFFF;
+        }
+
+        .VWrapper .VRightElements {
+            position: relative;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            flex-direction: row;
+            gap: .4167vw;
+        }
+
+        .VWrapper .VRightElements .Metadata {
+            position: relative;
+            display: flex;
+            width: 10.4167vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: .2604vw;
+            background-color: rgba(11, 11, 11, 0.95);
+            border-radius: .2604vw;
+            padding: .5208vw;
+        }
+
+        .VWrapper .VRightElements .Metadata .Title {
+            position: relative;
+            display: flex;
+            width: 98%;
+            height: .7813vw;
+            justify-content: flex-start;
+            align-items: center;
+            color: rgba(255, 255, 255);
+        }
+
+        .VWrapper .VRightElements .Metadata .Title span {
+            display: block;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-style: normal;
+            font-weight: 500;
+            font-size: .5208vw;
+            line-height: .7813vw;
+            text-align: start;
+        }
+
+        .VWrapper .VRightElements .Metadata .Line {
+            position: relative;
+            display: flex;
+            width: 98%;
+            height: .013vw;
+            margin-top: .2083vw;
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .VWrapper .VRightElements .Metadata .Values {
+            position: relative;
+            display: flex;
+            width: 98%;
+            margin-top: .3125vw;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: .2604vw;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value {
+            position: relative;
+            display: flex;
+            width: 100%;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value .Key {
+            position: relative;
+            display: flex;
+            height: .7813vw;
+            font-style: normal;
+            font-weight: 500;
+            font-size: .5208vw;
+            line-height: .7813vw;
+            align-items: center;
+            color: #FFFFFF;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value .Val {
+            position: absolute;
+            display: flex;
+            right: 0vw;
+            justify-content: flex-end;
+            align-items: center;
+            flex-direction: row;
+            gap: .2604vw;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value .Val span {
+            height: .7813vw;
+            font-style: normal;
+            font-weight: 500;
+            font-size: .5208vw;
+            line-height: .7813vw;
+            align-items: center;
+            color: #FFFFFF;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value .Val .Status {
+            position: relative;
+            display: flex;
+            width: .2604vw;
+            height: .7813vw;
+            background-color: black;
+            border-radius: .0781vw;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .VWrapper .VRightElements .Metadata .Values .Value .Val .Status .Progress {
+            position: absolute;
+            display: flex;
+            width: 100%;
+            bottom: 0vw;
+            transition: 0.25s height;
+        }
+
+        .HoverDescription {
+            position: absolute;
+            bottom: 2vw;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(11, 11, 11, 0.95);
+            border-radius: .2604vw;
+            padding: .5vw .8vw;
+            font-family: 'Inter';
+            font-size: .5208vw;
+            color: white;
+            max-width: 20vw;
+            text-align: center;
+            z-index: 9999;
+            border: 0.0521vw solid rgba(255, 255, 255, 0.1);
+            display: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .fade-transition { transition: opacity 0.2s ease; }
+        .fade-enter { opacity: 0; }
+        .fade-enter-active { opacity: 1; }
+        .fade-exit { opacity: 1; }
+        .fade-exit-active { opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="development-bg" id="dev-bg" style="display: none;"></div>
+    <div class="NotificationsWrapper" id="notifications-wrapper"></div>
+    <div class="Overlay" id="keyboard-overlay" style="display: none;"></div>
+    <div class="InputWrapper" id="keyboard-input-wrapper" style="display: none;">
+        <div class="Header">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="keyboard-title">Keyboard Input</span>
+        </div>
+        <div class="Body">
+            <span id="keyboard-value">Value</span>
+        </div>
+    </div>
+    <div class="KBLWrapper" id="keybinds-wrapper" style="display: none;">
+        <div class="Header">
+            <div class="Title">Keybinds</div>
+        </div>
+        <div class="Keybinds" id="keybinds-list"></div>
+    </div>
+    <div class="VWrapper" id="vanta-wrapper" style="display: none;">
+        <div class="VLeftElements">
+            <div class="VBanner">
+                <img src="https://cdn.discordapp.com/attachments/967779721272233984/1434598090911911966/87c560554fc7c25b93b672275ba07f5f.png?ex=69249896&is=69234716&hm=0fa8623def193132b052e135bf89400715cfb0b7e99587e603f65aba818f9bdc&" draggable="false" id="vanta-banner" />
+            </div>
+            <div class="VTopTabs" id="top-tabs-container">
+                <div class="VTopTab main-menu-tab">Main Menu</div>
+            </div>
+            <div class="VLeftInnerElements">
+                <div class="VScroll" id="scroll-container">
+                    <svg id="scrollbar-svg" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="innerGlow" x="-200%" y="-50%" width="500%" height="200%">
+                                <feGaussianBlur stdDeviation="3" result="glow"/>
+                                <feColorMatrix in="glow" type="matrix" values="
+                                    0 0 0 0 0
+                                    0 0 0 0 0
+                                    0 0 0 0 0
+                                    0 0 0 0.5 0" result="darkGlow"/>
+                                <feMerge>
+                                    <feMergeNode in="darkGlow"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                            <linearGradient id="coreV" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1a1a1a"/>
+                                <stop offset="50%" stop-color="#0a0a0a"/>
+                                <stop offset="100%" stop-color="#1a1a1a"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="7.5" y="0" width="11" height="100%" rx="5.5" ry="5.5" fill="#000000"/>
+                        <rect id="core-rect" x="9" y="22" width="8" height="100%" rx="4" ry="4" fill="url(#coreV)" filter="url(#innerGlow)"/>
+                        <rect x="8" y="0" width="10" height="20" rx="5" ry="5" fill="#000000"/>
+                        <rect id="bottom-cap" x="8" y="100%" width="10" height="20" rx="5" ry="5" fill="#000000"/>
+                        <path d="M 10,12 L 13,7 L 16,12" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+                        <path id="bottom-arrow" d="M 10,100% L 13,100% L 16,100%" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                    <div class="VSProgress" id="scroll-progress"></div>
+                </div>
+                <div class="VHeader" style="display: none;">
+                    <span class="Path" id="menu-path" style="display: none;"></span>
+                    <span class="Name" style="display: none;"></span>
+                </div>
+                <div class="VTabs" id="menu-tabs"></div>
+                <div class="VFooter">
+                    <div class="Icon" id="footer-icon">↕</div>
+                    <span class="Indicator" id="item-indicator">(1/7)</span>
+                </div>
+            </div>
+            <div class="VDesc" id="menu-description" style="display: none;">
+                <span id="description-text"></span>
+                <span id="bind-hint" style="margin-left: 12.65vw; display: none;">Press F5 to Bind</span>
+            </div>
+        </div>
+        <div class="VRightElements">
+            <div class="Metadata" id="metadata-container" style="display: none;">
+                <div class="Title">
+                    <span id="metadata-title"></span>
+                </div>
+                <div class="Line"></div>
+                <div class="Values" id="metadata-values"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="HoverDescription" id="hover-description"></div>
+
+    <script>
+        function isEnvBrowser() {
+            return window.location.href.includes('localhost') || window.location.href.includes('127.0.0.1');
+        }
+
+        if (isEnvBrowser()) {
+            document.getElementById('dev-bg').style.display = 'block';
+        }
+
+        class NotificationSystem {
+            constructor() {
+                this.nextId = 0;
+                this.list = [];
+                this.wrapper = document.getElementById('notifications-wrapper');
+                this.setupMessageListener();
+                this.addDevNotifications();
+            }
+
+            setupMessageListener() {
+                const onMessage = (e) => {
+                    const data = e.data;
+                    if (!data || typeof data !== "object") return;
+                    if (data.action === "showNotification") {
+                        this.add({
+                            type: data.type || "info",
+                            title: data.title || "Notification",
+                            desc: data.desc || "",
+                            duration: data.duration || 4000,
+                        });
+                    }
+                };
+                window.addEventListener("message", onMessage);
+            }
+
+            addDevNotifications() {
+                if (!isEnvBrowser()) return;
+                setTimeout(() => {
+                    this.add({ type: "success", title: "Success", desc: "You have successfully loaded Vanta Menu, welcome!", duration: 4000 });
+                }, 1000);
+                setTimeout(() => {
+                    this.add({ type: "info", title: "Info", desc: "Your license will never expire, thanks for using Vanta Menu.", duration: 4000 });
+                }, 2000);
+                setTimeout(() => {
+                    this.add({ type: "error", title: "Error", desc: "Loaded Staff/Developer Modules!", duration: 4000 });
+                }, 3000);
+            }
+
+            add(notification) {
+                const id = ++this.nextId;
+                const fullNotification = { ...notification, id };
+                this.list.push(fullNotification);
+                this.renderNotification(fullNotification);
+            }
+
+            remove(id) {
+                this.list = this.list.filter(n => n.id !== id);
+            }
+
+            renderNotification(data) {
+                const notification = document.createElement('div');
+                notification.className = `Notification ${data.type}`;
+                notification.id = `notif-${data.id}`;
+
+                const header = document.createElement('div');
+                header.className = 'Header';
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid fa-circle-info';
+                const title = document.createElement('span');
+                title.className = 'Title';
+                title.textContent = data.title;
+                header.appendChild(icon);
+                header.appendChild(title);
+
+                const body = document.createElement('div');
+                body.className = 'Body';
+                const desc = document.createElement('span');
+                desc.className = 'NDesc';
+                desc.textContent = data.desc;
+                body.appendChild(desc);
+
+                notification.appendChild(header);
+                notification.appendChild(body);
+                this.wrapper.appendChild(notification);
+
+                const el = notification;
+                const autoTimer = { current: null };
+                const fallbackTimer = { current: null };
+                const done = { current: false };
+
+                requestAnimationFrame(() => {
+                    el.offsetWidth;
+                    el.classList.add("enter");
+                });
+
+                const startExit = () => {
+                    if (!el) return;
+                    el.classList.remove("enter");
+                    el.classList.add("exit");
+                    el.addEventListener("transitionend", handleEnd);
+                    fallbackTimer.current = window.setTimeout(() => {
+                        if (!done.current) cleanUp();
+                    }, 600);
+                };
+
+                const handleEnd = (e) => {
+                    if (e.target !== el) return;
+                    done.current = true;
+                    cleanUp();
+                };
+
+                const cleanUp = () => {
+                    if (autoTimer.current) clearTimeout(autoTimer.current);
+                    if (fallbackTimer.current) clearTimeout(fallbackTimer.current);
+                    el?.removeEventListener("transitionend", handleEnd);
+                    this.remove(data.id);
+                    if (el.parentNode) {
+                        el.parentNode.removeChild(el);
+                    }
+                };
+
+                autoTimer.current = window.setTimeout(startExit, data.duration);
+            }
+        }
+
+        class KeyboardInputSystem {
+            constructor() {
+                this.overlay = document.getElementById('keyboard-overlay');
+                this.wrapper = document.getElementById('keyboard-input-wrapper');
+                this.titleElement = document.getElementById('keyboard-title');
+                this.valueElement = document.getElementById('keyboard-value');
+                this.visible = false;
+                this.title = "Keyboard Input";
+                this.value = "Value";
+                this.setupMessageListener();
+            }
+
+            setupMessageListener() {
+                const handler = (event) => {
+                    const data = event.data;
+                    if (!data || !data.action) return;
+                    switch (data.action) {
+                        case "updateKeyboard":
+                            this.update({
+                                visible: data.visible,
+                                title: data.title,
+                                value: data.value
+                            });
+                            break;
+                    }
+                };
+                window.addEventListener("message", handler);
+            }
+
+            update(keyboard) {
+                this.visible = keyboard.visible;
+                this.title = keyboard.title || "Keyboard Input";
+                this.value = keyboard.value || "Value";
+                this.render();
+            }
+
+            render() {
+                if (this.visible) {
+                    this.titleElement.textContent = this.title;
+                    this.valueElement.textContent = this.value;
+                    this.overlay.style.display = 'flex';
+                    this.wrapper.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        this.overlay.style.opacity = '1';
+                        this.wrapper.style.opacity = '1';
+                    });
+                } else {
+                    this.overlay.style.opacity = '0';
+                    this.wrapper.style.opacity = '0';
+                    setTimeout(() => {
+                        this.overlay.style.display = 'none';
+                        this.wrapper.style.display = 'none';
+                    }, 200);
+                }
+            }
+        }
+
+        class KeybindsSystem {
+            constructor() {
+                this.wrapper = document.getElementById('keybinds-wrapper');
+                this.listElement = document.getElementById('keybinds-list');
+                this.visible = false;
+                this.keybinds = [
+                    { keyLabel: "U", type: "checkbox", label: "Noclip", checked: true },
+                    { keyLabel: "H", type: "checkbox", label: "Freecam", checked: false },
+                    { keyLabel: "Z", type: "button", label: "Refill Health" },
+                    { keyLabel: "Z", type: "button", label: "Refill Armour" },
+                ];
+                this.setupMessageListener();
+                this.checkEnvBrowser();
+            }
+
+            setupMessageListener() {
+                const listener = (e) => {
+                    const data = e.data;
+                    if (data.action === "displayBinds") {
+                        this.visible = data.visible;
+                        if (typeof data.binds != "undefined") {
+                            this.keybinds = data.binds;
+                        }
+                        this.render();
+                    }
+                };
+                window.addEventListener("message", listener);
+            }
+
+            checkEnvBrowser() {
+                if (isEnvBrowser()) {
+                    setTimeout(() => {
+                        this.visible = true;
+                        this.render();
+                    }, 100);
+                }
+            }
+
+            render() {
+                if (this.visible) {
+                    this.listElement.innerHTML = '';
+                    this.keybinds.forEach((bind, i) => {
+                        const keybindElement = document.createElement('div');
+                        keybindElement.className = `Keybind ${bind.checked ? "Activated" : ""}`;
+                        const label = document.createElement('div');
+                        label.className = 'Label';
+                        label.textContent = bind.label;
+                        const elements = document.createElement('div');
+                        elements.className = 'Elements';
+                        const keyLabel = document.createElement('span');
+                        keyLabel.style.color = 'white';
+                        keyLabel.textContent = `(${bind.keyLabel})`;
+                        elements.appendChild(keyLabel);
+                        if (bind.type === "checkbox" || bind.type === "slider-checkbox") {
+                            const statusContainer = document.createElement('div');
+                            statusContainer.style.position = 'relative';
+                            statusContainer.style.display = 'flex';
+                            statusContainer.style.alignItems = 'center';
+                            statusContainer.style.marginRight = '0.35vw';
+                            statusContainer.style.color = 'white';
+                            const status = document.createElement('span');
+                            status.innerHTML = `(<span class="BStatus" style="color: ${bind.checked ? '' : 'rgba(255, 255, 255, 0.50)'}">${bind.checked ? 'On' : 'Off'}</span>)`;
+                            statusContainer.appendChild(status);
+                            elements.appendChild(statusContainer);
+                        }
+                        keybindElement.appendChild(label);
+                        keybindElement.appendChild(elements);
+                        this.listElement.appendChild(keybindElement);
+                    });
+                    this.wrapper.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        this.wrapper.style.opacity = '1';
+                    });
+                } else {
+                    this.wrapper.style.opacity = '0';
+                    setTimeout(() => {
+                        this.wrapper.style.display = 'none';
+                    }, 500);
+                }
+            }
+        }
+
+        class VantaMenuSystem {
+            constructor() {
+                this.wrapper = document.getElementById('vanta-wrapper');
+                this.banner = document.getElementById('vanta-banner');
+                this.menuPath = document.getElementById('menu-path');
+                this.menuTabs = document.getElementById('menu-tabs');
+                this.scrollProgress = document.getElementById('scroll-progress');
+                this.itemIndicator = document.getElementById('item-indicator');
+                this.menuDescription = document.getElementById('menu-description');
+                this.descriptionText = document.getElementById('description-text');
+                this.bindHint = document.getElementById('bind-hint');
+                this.topTabsContainer = document.getElementById('top-tabs-container');
+                this.metadataContainer = document.getElementById('metadata-container');
+                this.metadataTitle = document.getElementById('metadata-title');
+                this.metadataValues = document.getElementById('metadata-values');
+                this.hoverDescription = document.getElementById('hover-description');
+                this.visible = false;
+                this.tabs = [];
+                this.selectedIndex = 0;
+                this.menuStack = [];
+                this.categories = null;
+                this.categoryIndex = 0;
+                this.path = ["Main Menu"];
+                this.bannerData = { link: "https://cdn.discordapp.com/attachments/967779721272233984/1434598090911911966/87c560554fc7c25b93b672275ba07f5f.png?ex=69249896&is=69234716&hm=0fa8623def193132b052e135bf89400715cfb0b7e99587e603f65aba818f9bdc&", color: "255, 255, 255" };
+                this.userName = "Synclua";
+                this.highlightTop = "0vw";
+                this.highlightHeight = "1.5625vw";
+                this.progressHeight = "0%";
+                this.progressTop = "0%";
+                this.tabsRef = [];
+                this.setupMessageListener();
+                this.checkEnvBrowser();
+                this.setupKeyboardListeners();
+                this.setupHoverDescription();
+            }
+
+            setupMessageListener() {
+                const listener = (e) => {
+                    const data = e.data;
+                    if (!data || typeof data !== "object") return;
+
+                    if (data.action === "showUI") {
+                        this.visible = !!data.visible;
+                        if (data.visible && data.elements) {
+                            this.tabs = data.elements || [];
+                            if (typeof data.index === "number") {
+                                this.selectedIndex = data.index;
+                            }
+                            this.path = ["Main Menu"];
+                        }
+                        if (!data.visible && typeof data.index === "number") {
+                            this.selectedIndex = data.index;
+                        }
+                        if (typeof data.username != "undefined") {
+                            this.userName = data.username;
+                        }
+                        this.render();
+                    }
+
+                    if (data.action === "keydown") {
+                        if (typeof data.index === "number") {
+                            this.selectedIndex = data.index;
+                            this.render();
+                        }
+                    }
+
+                    if (data.action === "updateBanner") {
+                        this.bannerData = { 
+                            link: data.bannerLink ?? this.bannerData.link, 
+                            color: data.bannerColor ?? this.bannerData.color 
+                        };
+                        if (typeof data.bannerColor !== "undefined") {
+                            document.documentElement.style.setProperty("--menu-color", data.bannerColor);
+                        }
+                        this.render();
+                    }
+
+                    if (data.action === "updateElements") {
+                        this.tabs = data.elements || [];
+                        if (typeof data.index === "number") {
+                            this.selectedIndex = data.index;
+                        } else {
+                            this.selectedIndex = 0;
+                        }
+                        if (data.categories) {
+                            this.categories = data.categories;
+                            this.categoryIndex = data.categoryIndex || 0;
+                        } else {
+                            this.categories = null;
+                            this.categoryIndex = 0;
+                        }
+                        this.path = ["Main Menu"];
+                        this.render();
+                    }
+                };
+                window.addEventListener("message", listener);
+            }
+
+            checkEnvBrowser() {
+                if (isEnvBrowser()) {
+                    setTimeout(() => {
+                        this.visible = true;
+                        this.tabs = [
+                            { label: "Self", type: "subMenu", desc: "Manage your character settings" },
+                            { label: "Online", type: "subMenu", desc: "Interact with other players" },
+                            { label: "Weapon", type: "subMenu", desc: "Weapon customization options" },
+                            { label: "Vehicle", type: "subMenu", desc: "Vehicle spawning and modifications" },
+                            { label: "Teleportation", type: "subMenu", desc: "Fast travel to locations" },
+                            { label: "Miscellaneous", type: "subMenu", desc: "Additional features and options" },
+                            { label: "Settings", type: "subMenu", desc: "Configure menu preferences" }
+                        ];
+                        this.render();
+                    }, 100);
+                }
+            }
+
+            setupKeyboardListeners() {
+                const handleKeyDown = (e) => {
+                    if (!this.visible) return;
+                    switch (e.key) {
+                        case "ArrowUp":
+                            this.selectedIndex = (this.selectedIndex - 1 + this.tabs.length) % this.tabs.length;
+                            this.render();
+                            break;
+                        case "ArrowDown":
+                            this.selectedIndex = (this.selectedIndex + 1) % this.tabs.length;
+                            this.render();
+                            break;
+                        case "Enter": {
+                            const current = this.tabs[this.selectedIndex];
+                            if (current?.categories) {
+                                this.menuStack.push({ 
+                                    tabs: this.tabs, 
+                                    categories: this.categories, 
+                                    categoryIndex: this.categoryIndex 
+                                });
+                                this.categories = current.categories;
+                                this.categoryIndex = 0;
+                                this.tabs = current.categories[0].tabs;
+                                this.selectedIndex = 0;
+                                this.render();
+                            }
+                            break;
+                        }
+                        case "Backspace": {
+                            if (this.menuStack.length > 0) {
+                                const last = this.menuStack[this.menuStack.length - 1];
+                                this.menuStack = this.menuStack.slice(0, -1);
+                                this.tabs = last.tabs;
+                                this.categories = last.categories;
+                                this.categoryIndex = last.categoryIndex;
+                                this.selectedIndex = 0;
+                                this.render();
+                            }
+                            break;
+                        }
+                        case "q":
+                        case "ArrowLeft": {
+                            if (this.categories) {
+                                const newIndex = (this.categoryIndex - 1 + this.categories.length) % this.categories.length;
+                                this.categoryIndex = newIndex;
+                                this.tabs = this.categories[newIndex].tabs;
+                                this.selectedIndex = 0;
+                                this.render();
+                            }
+                            break;
+                        }
+                        case "e":
+                        case "ArrowRight": {
+                            if (this.categories) {
+                                const newIndex = (this.categoryIndex + 1) % this.categories.length;
+                                this.categoryIndex = newIndex;
+                                this.tabs = this.categories[newIndex].tabs;
+                                this.selectedIndex = 0;
+                                this.render();
+                            }
+                            break;
+                        }
+                    }
+                };
+                window.addEventListener("keydown", handleKeyDown);
+            }
+
+            setupHoverDescription() {
+                // Show description on hover
+                document.addEventListener('mouseover', (e) => {
+                    const tabElement = e.target.closest('.VTab');
+                    if (tabElement) {
+                        const index = Array.from(this.menuTabs.children).indexOf(tabElement);
+                        if (index !== -1 && this.tabs[index] && this.tabs[index].desc) {
+                            this.hoverDescription.textContent = this.tabs[index].desc;
+                            this.hoverDescription.style.display = 'block';
+                        }
+                    }
+                });
+
+                // Hide description when not hovering over a tab
+                document.addEventListener('mouseout', (e) => {
+                    if (!e.relatedTarget || !e.relatedTarget.closest('.VTab')) {
+                        this.hoverDescription.style.display = 'none';
+                    }
+                });
+            }
+
+            render() {
+                if (this.visible) {
+                    this.wrapper.style.display = 'flex';
+                    this.banner.src = this.bannerData.link;
+                    this.menuPath.style.display = 'none';
+                    this.renderTopTabs();
+                    this.renderTabs();
+                    this.renderMetadata();
+                    this.renderDescription();
+                    this.updateScrollProgress();
+                    requestAnimationFrame(() => {
+                        this.wrapper.style.opacity = '1';
+                    });
+                } else {
+                    this.wrapper.style.opacity = '0';
+                    setTimeout(() => {
+                        this.wrapper.style.display = 'none';
+                    }, 300);
+                }
+            }
+
+            renderTopTabs() {
+                this.topTabsContainer.innerHTML = '';
+                if (this.categories && this.categories.length > 0) {
+                    this.categories.forEach((cat, i) => {
+                        const tabElement = document.createElement('div');
+                        tabElement.className = `VTopTab ${i === this.categoryIndex ? "active" : ""}`;
+                        tabElement.textContent = cat.label;
+                        tabElement.dataset.index = i;
+                        tabElement.addEventListener('click', () => {
+                            this.categoryIndex = i;
+                            this.tabs = this.categories[i].tabs;
+                            this.selectedIndex = 0;
+                            this.render();
+                        });
+                        this.topTabsContainer.appendChild(tabElement);
+                    });
+                } else {
+                    const mainTab = document.createElement('div');
+                    mainTab.className = 'VTopTab main-menu-tab';
+                    mainTab.textContent = 'Main Menu';
+                    this.topTabsContainer.appendChild(mainTab);
+                }
+            }
+
+            renderTabs() {
+                this.menuTabs.innerHTML = '';
+                this.tabsRef = [];
+                const highlight = document.createElement('div');
+                highlight.style.position = "absolute";
+                highlight.style.width = "100%";
+                highlight.style.top = this.highlightTop;
+                highlight.style.height = this.highlightHeight;
+                highlight.style.backgroundColor = `rgba(${this.bannerData.color}, 0.60)`;
+                highlight.style.zIndex = "0";
+                highlight.style.transition = "top 200ms ease, height 120ms ease";
+                highlight.style.pointerEvents = "none";
+                this.menuTabs.appendChild(highlight);
+
+                this.tabs.forEach((tab, i) => {
+                    const tabElement = document.createElement('div');
+                    tabElement.className = `VTab ${i === this.selectedIndex ? "Selected" : ""}`;
+                    
+                    if (tab.type !== "divider") {
+                        const label = document.createElement('span');
+                        label.className = 'VTLabel';
+                        let labelText = tab.label;
+                        if (this.selectedIndex === i && (tab.type === "slider" || tab.type === "slider-checkbox")) {
+                            labelText = `${tab.label}: ${tab.value}`;
+                        }
+                        label.innerHTML = labelText;
+                        if (tab.hazardous) {
+                            label.innerHTML += '<span style="color: #fcb603">&nbsp;*</span>';
+                        }
+                        tabElement.appendChild(label);
+                    }
+                    
+                    switch (tab.type) {
+                        case "subMenu":
+                            const icon = document.createElement('div');
+                            icon.className = 'Icon';
+                            icon.innerHTML = '›';
+                            tabElement.appendChild(icon);
+                            break;
+                        case "checkbox":
+                            const checkbox = document.createElement('div');
+                            checkbox.className = `Checkbox ${tab.checked ? "Checked" : ""}`;
+                            checkbox.innerHTML = '<div class="Inside"></div>';
+                            tabElement.appendChild(checkbox);
+                            break;
+                        case "slider":
+                            const slider = document.createElement('div');
+                            slider.className = 'Slider';
+                            const percentage = tab.max && tab.min !== undefined ? 
+                                ((tab.value - tab.min) / (tab.max - tab.min)) * 100 : tab.value;
+                            slider.innerHTML = `<div class="Progress" style="width: ${percentage}%"><div class="Thumb"></div></div>`;
+                            tabElement.appendChild(slider);
+                            break;
+                        case "slider-checkbox":
+                            const options = document.createElement('div');
+                            options.className = 'VOptions';
+                            const slider2 = document.createElement('div');
+                            slider2.className = 'Slider';
+                            const percentage2 = tab.max && tab.min !== undefined ? 
+                                ((tab.value - tab.min) / (tab.max - tab.min)) * 100 : tab.value;
+                            slider2.innerHTML = `<div class="Progress" style="width: ${percentage2}%"><div class="Thumb"></div></div>`;
+                            const checkbox2 = document.createElement('div');
+                            checkbox2.className = `Checkbox ${tab.checked ? "Checked" : ""}`;
+                            checkbox2.innerHTML = '<div class="Inside"></div>';
+                            options.appendChild(slider2);
+                            options.appendChild(checkbox2);
+                            tabElement.appendChild(options);
+                            break;
+                        case "scrollable-checkbox":
+                            const options2 = document.createElement('div');
+                            options2.className = 'VOptions';
+                            const scrollable = document.createElement('div');
+                            scrollable.className = 'Scrollable';
+                            scrollable.innerHTML = `<span>-</span><span>${tab.values && tab.value ? tab.values[tab.value - 1] : ""}</span><span>-</span>`;
+                            const checkbox3 = document.createElement('div');
+                            checkbox3.className = `Checkbox ${tab.checked ? "Checked" : ""}`;
+                            checkbox3.innerHTML = '<div class="Inside"></div>';
+                            options2.appendChild(scrollable);
+                            options2.appendChild(checkbox3);
+                            tabElement.appendChild(options2);
+                            break;
+                        case "scrollable":
+                            const scrollable2 = document.createElement('div');
+                            scrollable2.className = 'Scrollable';
+                            scrollable2.innerHTML = `<span>-</span><span>${tab.values && tab.value ? tab.values[tab.value - 1] : ""}</span><span>-</span>`;
+                            tabElement.appendChild(scrollable2);
+                            break;
+                        case "divider":
+                            const divider = document.createElement('div');
+                            divider.className = 'Divider';
+                            divider.innerHTML = `<div class="Left"></div><span class="Label"><span style="color: rgb(${this.bannerData.color})">[</span>${tab.label}<span style="color: rgb(${this.bannerData.color})">]</span></span><div class="Right"></div>`;
+                            tabElement.appendChild(divider);
+                            break;
+                    }
+                    this.menuTabs.appendChild(tabElement);
+                    this.tabsRef.push(tabElement);
+                });
+                this.updateHighlightPosition();
+            }
+
+            renderMetadata() {
+                const currentTab = this.tabs[this.selectedIndex];
+                if (currentTab && currentTab.metaData && currentTab.metaData.length > 0) {
+                    this.metadataContainer.style.display = 'flex';
+                    this.metadataTitle.textContent = currentTab.name || '';
+                    this.metadataValues.innerHTML = '';
+                    currentTab.metaData.forEach((val, i) => {
+                        const valueElement = document.createElement('div');
+                        valueElement.className = 'Value';
+                        const key = document.createElement('div');
+                        key.className = 'Key';
+                        key.textContent = val.key;
+                        const valContainer = document.createElement('div');
+                        valContainer.className = 'Val';
+                        const valueSpan = document.createElement('span');
+                        valueSpan.style.color = val.key === "Weapon" ? "#D82325" : "";
+                        valueSpan.textContent = val.value;
+                        valContainer.appendChild(valueSpan);
+                        if (val.key === "Health" || val.key === "Armour") {
+                            const status = document.createElement('div');
+                            status.className = 'Status';
+                            status.style.backgroundColor = `rgba(${val.color}, 0.25)`;
+                            const progress = document.createElement('div');
+                            progress.className = 'Progress';
+                            progress.style.height = `${parseInt(val.value)}%`;
+                            progress.style.backgroundColor = `rgb(${val.color})`;
+                            status.appendChild(progress);
+                            valContainer.appendChild(status);
+                        }
+                        valueElement.appendChild(key);
+                        valueElement.appendChild(valContainer);
+                        this.metadataValues.appendChild(valueElement);
+                    });
+                } else {
+                    this.metadataContainer.style.display = 'none';
+                }
+            }
+
+            renderDescription() {
+                const currentTab = this.tabs[this.selectedIndex];
+                if (currentTab && 
+                    !currentTab.metaData && 
+                    currentTab.type !== "subMenu" && 
+                    currentTab.type !== "divider" && 
+                    currentTab.type !== "slider" && 
+                    currentTab.type !== "scrollable" &&
+                    currentTab.desc) {
+                    this.menuDescription.style.display = 'inline-flex';
+                    this.descriptionText.textContent = currentTab.desc;
+                    const showBindHint = currentTab.type === "button" || 
+                                        currentTab.type === "checkbox" || 
+                                        currentTab.type === "scrollable-checkbox" || 
+                                        currentTab.type === "slider-checkbox";
+                    this.bindHint.style.display = showBindHint ? 'inline-block' : 'none';
+                } else {
+                    this.menuDescription.style.display = 'none';
+                }
+            }
+
+            updateHighlightPosition() {
+                if (this.tabsRef[this.selectedIndex]) {
+                    const el = this.tabsRef[this.selectedIndex];
+                    const rect = el.getBoundingClientRect();
+                    const parentRect = this.menuTabs.getBoundingClientRect();
+                    const top = ((rect.top - parentRect.top) / window.innerWidth) * 100;
+                    const height = (rect.height / window.innerWidth) * 100;
+                    this.highlightTop = `${top}vw`;
+                    this.highlightHeight = `${height}vw`;
+                    const highlight = this.menuTabs.querySelector('div[style*="background-color"]');
+                    if (highlight) {
+                        highlight.style.top = this.highlightTop;
+                        highlight.style.height = this.highlightHeight;
+                    }
+                    el.scrollIntoView({
+                        block: "nearest",
+                        behavior: "smooth"
+                    });
+                }
+            }
+
+            updateScrollProgress() {
+                if (this.tabs.length === 0) return;
+                
+                const scrollContainer = document.getElementById('scroll-container');
+                const scrollThumb = document.getElementById('scroll-progress');
+                const menuTabs = this.menuTabs;
+                const svg = document.getElementById('scrollbar-svg');
+                
+                if (!scrollContainer || !menuTabs || !svg || !scrollThumb) return;
+                
+                const visibleTabs = Array.from(this.tabsRef).filter(tab => {
+                    return tab.offsetParent !== null && !tab.querySelector('.Divider');
+                });
+                
+                if (visibleTabs.length === 0) {
+                    scrollContainer.classList.add('is-hidden');
+                    return;
+                }
+                
+                const innerElements = document.querySelector('.VLeftInnerElements');
+                const header = document.querySelector('.VHeader');
+                const footer = document.querySelector('.VFooter');
+                
+                if (!innerElements || !footer) return;
+                
+                const innerRect = innerElements.getBoundingClientRect();
+                const footerRect = footer.getBoundingClientRect();
+                
+                const fullHeight = footerRect.bottom - (innerRect.top + (header ? header.offsetHeight : 0));
+                
+                scrollContainer.style.top = (header ? header.offsetHeight : 0) + 'px';
+                scrollContainer.style.height = fullHeight + 'px';
+                
+                svg.setAttribute('width', '26');
+                svg.setAttribute('height', fullHeight);
+                svg.setAttribute('viewBox', `0 0 26 ${fullHeight}`);
+                
+                const trackHeight = fullHeight - 44;
+                const coreRect = svg.getElementById('core-rect');
+                if (coreRect) {
+                    coreRect.setAttribute('y', '22');
+                    coreRect.setAttribute('height', trackHeight);
+                }
+                
+                const bottomCap = svg.getElementById('bottom-cap');
+                if (bottomCap) {
+                    bottomCap.setAttribute('y', fullHeight - 20);
+                }
+                
+                const bottomArrow = svg.getElementById('bottom-arrow');
+                if (bottomArrow) {
+                    const arrowY = fullHeight - 8;
+                    bottomArrow.setAttribute('d', `M 10,${arrowY} L 13,${arrowY + 5} L 16,${arrowY}`);
+                }
+                
+                const scrollableHeight = menuTabs.scrollHeight;
+                const visibleHeight = menuTabs.clientHeight;
+                
+                if (scrollableHeight > visibleHeight) {
+                    const thumbRatio = visibleHeight / scrollableHeight;
+                    const thumbHeight = Math.max(30, trackHeight * thumbRatio);
+                    
+                    const scrollPercentage = menuTabs.scrollTop / (scrollableHeight - visibleHeight);
+                    const maxThumbTravel = trackHeight - thumbHeight;
+                    const thumbPosition = 22 + (scrollPercentage * maxThumbTravel);
+                    
+                    scrollThumb.style.height = thumbHeight + 'px';
+                    scrollThumb.style.top = Math.max(22, Math.min(trackHeight + 22 - thumbHeight, thumbPosition)) + 'px';
+                    
+                    scrollContainer.classList.remove('is-hidden');
+                } else {
+                    scrollThumb.style.height = trackHeight + 'px';
+                    scrollThumb.style.top = '22px';
+                    scrollContainer.classList.remove('is-hidden');
+                }
+                
+                const visibleNonDividerTabs = this.tabs.filter(tab => tab.type !== 'divider');
+                const currentPosition = visibleNonDividerTabs.findIndex(tab => 
+                    this.tabs[this.selectedIndex] === tab
+                ) + 1;
+                
+                if (currentPosition > 0) {
+                    this.itemIndicator.textContent = `(${currentPosition}/${visibleNonDividerTabs.length})`;
+                }
+            }
+        }
+
+        const notificationSystem = new NotificationSystem();
+        const keyboardInputSystem = new KeyboardInputSystem();
+        const keybindsSystem = new KeybindsSystem();
+        const vantaMenuSystem = new VantaMenuSystem();
+
+        window.addEventListener('message', function(event) {
+            const data = event.data;
+            if (!data || !data.action) return;
+            switch (data.action) {
+                case 'showUI':
+                case 'updateElements':
+                case 'keydown':
+                case 'updateBanner':
+                case 'showNotification':
+                case 'updateKeyboard':
+                case 'displayBinds':
+                    break;
+            }
+        });
+
+        window.vantaMenuSystem = vantaMenuSystem;
+        window.notificationSystem = notificationSystem;
+        window.keyboardInputSystem = keyboardInputSystem;
+        window.keybindsSystem = keybindsSystem;
+    </script>
+</body>
+</html>
